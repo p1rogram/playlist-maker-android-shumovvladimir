@@ -7,6 +7,6 @@ import com.example.playlistmaker.android.domain.api.TracksRepository
 import org.koin.dsl.module
 
 val repositoryModule = module {
-    factory<NetworkClient> { RetrofitNetworkClient(TracksRepositoryImpl.localTracks) }
+    factory<NetworkClient> { RetrofitNetworkClient(TracksRepositoryImpl.tracksDto) }
     factory<TracksRepository> { TracksRepositoryImpl(get()) }
 }

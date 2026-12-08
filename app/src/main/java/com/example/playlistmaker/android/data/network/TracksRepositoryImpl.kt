@@ -28,17 +28,15 @@ class TracksRepositoryImpl(private val networkClient: NetworkClient) : TracksRep
     }
 
     companion object {
-        private const val ARTIST = "The Beatles"
-
-        internal val localTracks = listOf(
-            TrackDto(1, "Yesterday", ARTIST, 125000),
-            TrackDto(2, "Hey Jude", ARTIST, 431000),
-            TrackDto(3, "Let It Be", ARTIST, 243000),
-            TrackDto(4, "Come Together", ARTIST, 259000),
-            TrackDto(5, "Here Comes the Sun", ARTIST, 185000),
-            TrackDto(6, "Something", ARTIST, 183000),
-            TrackDto(7, "Help!", ARTIST, 138000),
-            TrackDto(8, "All You Need Is Love", ARTIST, 230000),
+        internal val tracksDto = listOf<TrackDto>(
+            TrackDto(1, "Yesterday (Remastered 2009)", "The Beatles", 125000L),
+            TrackDto(2, "Here Comes The Sun (Remastered...)", "The Beatles", 187000L),
+            TrackDto(3, "No Reply", "The Beatles", 152000L),
+            TrackDto(4, "Let It Be", "The Beatles", 243000L),
+            TrackDto(5, "Girl", "The Beatles", 138000L),
+            TrackDto(6, "Michelle", "The Beatles", 167000L),
+            TrackDto(7, "Eleanor Rigby", "The Beatles", 198000L),
+            TrackDto(8, "Come Together", "The Beatles", 259000L)
         )
     }
 }
