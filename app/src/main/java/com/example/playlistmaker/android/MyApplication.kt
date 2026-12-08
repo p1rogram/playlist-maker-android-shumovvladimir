@@ -1,19 +1,23 @@
 package com.example.playlistmaker.android
 
 import android.app.Application
-import com.example.playlistmaker.android.data.network.RetrofitNetworkClient
-import com.example.playlistmaker.android.data.network.TracksRepositoryImpl
-import com.example.playlistmaker.android.domain.api.TrackSearchInteractor
-import com.example.playlistmaker.android.domain.api.TracksRepository
-import com.example.playlistmaker.android.domain.impl.TrackSearchInteractorImpl
+import com.example.playlistmaker.android.data.di.repositoryModule
+import com.example.playlistmaker.android.ui.view_model.SearchViewModel
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
+import org.koin.core.module.dsl.viewModel
+import org.koin.dsl.module
 
 class MyApplication : Application() {
-
-    private fun getTracksRepository(): TracksRepository {
-        return TracksRepositoryImpl(RetrofitNetworkClient())
+    override fun onCreate() {
+        super.onCreate()
+        startKoin {
+            androidContext(this@MyApplication)
+            modules(repositoryModule, viewModelModule)
+        }
     }
+}
 
-    fun provideTrackSearchInteractor(): TrackSearchInteractor {
-        return TrackSearchInteractorImpl(getTracksRepository())
-    }
+private val viewModelModule = module {
+    viewModel { SearchViewModel(get()) }
 }
