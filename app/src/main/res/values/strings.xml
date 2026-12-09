@@ -4,4 +4,15 @@
     <string name="playlists">Плейлисты</string>
     <string name="favorites">Избранное</string>
     <string name="settings">Настройки</string>
+
+    <string name="dark_theme">Тёмная тема</string>
+    <string name="share_app">Поделиться приложением</string>
+    <string name="write_to_support">Написать разработчикам</string>
+    <string name="user_agreement">Пользовательское соглашение</string>
+
+    <string name="share_message">Попробуй приложение Playlist Maker!</string>
+    <string name="support_email">ves33@tpu.ru</string>
+    <string name="support_subject">Сообщение разработчикам и разработчицам приложения Playlist Maker</string>
+    <string name="support_body">Спасибо разработчикам и разработчицам за крутое приложение!</string>
+    <string name="offer_url">https://yandex.ru/legal/practicum_offer/</string>
 </resources>
