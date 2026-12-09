@@ -21,6 +21,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -43,7 +46,7 @@ fun SearchScreen(
     onTrackClick: (Track) -> Unit,
 ) {
     val searchState by searchViewModel.state.collectAsStateWithLifecycle()
-    val query by searchViewModel.query.collectAsStateWithLifecycle()
+    var query by rememberSaveable { mutableStateOf("") }
 
     Column(
         modifier = Modifier
@@ -76,7 +79,7 @@ fun SearchScreen(
 
         BasicTextField(
             value = query,
-            onValueChange = searchViewModel::updateQuery,
+            onValueChange = { query = it },
             singleLine = true,
             textStyle = TextStyle(
                 color = Color(0xFF1A1B22),
@@ -123,7 +126,10 @@ fun SearchScreen(
                             tint = Color(0xFFAEAFB4),
                             modifier = Modifier
                                 .size(16.dp)
-                                .clickable(onClick = searchViewModel::clearSearch)
+                                .clickable {
+                                    query = ""
+                                    searchViewModel.clearSearch()
+                                }
                         )
                     }
                 }

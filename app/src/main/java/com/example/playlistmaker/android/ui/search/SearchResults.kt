@@ -78,9 +78,10 @@ private fun TrackListItem(track: Track, onClick: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                painterResource(R.drawable.ic_playlists),
+                painterResource(R.drawable.ic_music),
                 contentDescription = null,
                 tint = colorResource(R.color.search_hint),
+                modifier = Modifier.size(dimensionResource(R.dimen.search_track_placeholder_size)),
             )
         }
         Column(Modifier.weight(1f)) {
